@@ -641,8 +641,6 @@ fn version_block(specification: &Specification) -> String {
 /// How a project evaluates itself, and where cross-implementation results are.
 fn evaluate_section() -> String {
     let base = esc(&source_base());
-    // TODO: link bip375-interop-v2 once it has a public URL; its interop-v2
-    // branch is not on github.com/macgyver13/bip375-interop.
     format!(
         "<h2 id=\"evaluate\">Evaluate your project</h2>\n\
 <p>A project judges its own compliance by rule ID. <code>psbt-spec evaluate</code> puts every corpus vector to the project through an adapter and writes a report with one verdict per rule and operation. <code>psbt-spec attribute</code> reads a PSBT and the task that produced it, then lists the rules it fails.</p>\n\
@@ -666,7 +664,7 @@ cargo run --release --bin psbt-spec -- evaluate --out DIR \\\n\
 <li><a href=\"docs/attribute.md\">The attribute command</a>: which rules a PSBT fails.</li>\n\
 <li>Example adapters: <a href=\"{base}adapters/bip375-reference\">bip375-reference</a> (Python, 138 lines), <a href=\"{base}adapters/rust-psbt\">rust-psbt</a> (Rust, 325 lines) and <a href=\"{base}adapters/spdk\">spdk</a> (Rust, 265 lines). A minimal adapter is a loop of a few dozen lines; see the skeleton in the adapter contract.</li>\n\
 </ul>\n\
-<p>This page publishes no project's results. Cross-implementation results live in the interoperability harnesses: bip375-interop-v2 and <a href=\"https://github.com/GautamBytes/psbt-interop-lab\">psbt-interop-lab</a>.</p>\n\
+<p>This page publishes no project's results. Cross-implementation results live in the interoperability harnesses <a href=\"https://github.com/macgyver13/bip375-interop\">bip375-interop</a> and <a href=\"https://github.com/GautamBytes/psbt-interop-lab\">psbt-interop-lab</a>, and in <a href=\"https://github.com/rademenezbtc/silentwitness\">SilentWitness</a>, a test suite for hardware signers that support silent payments.</p>\n\
 <p id=\"vector-coverage\">Each rule's Check column shows its corpus coverage: the invalid vectors that isolate it, the valid vectors that pass it, and a status. <em>corpus</em>: a vector isolates the rule. <code>evaluate</code> judges projects on it. <em>tests only</em>: no vector isolates it yet; its check is observed failing only by the repository's tests. <em>none</em>: the rule has no check. Vectors are numbered from 0 within their file.</p>\n"
     )
 }
@@ -927,7 +925,7 @@ a.field {{ text-decoration-style: dotted; }}
 <nav class=toc><a href="#version">Version</a><a href="#evaluate">Evaluate</a><a href="#general">General rules</a><a href="#roles">Role obligations</a><a href="#definitions">Definitions</a><a href="#procedures">Procedures</a><a href="#fields">Field registry</a></nav>
 <h1>{title}</h1>
 <p><strong>Status:</strong> {status}</p>
-<p>Covers PSBT versions 0 and 2 (BIP174, BIP370) with the extensions of BIP371, BIP372, BIP373, BIP353, BIP322, BIP375 and BIP376. A PSBT is well formed if it satisfies the General rules. A role conforms if its rules hold on the PSBT it received and the PSBT it returned. Each statement keeps its BIP's MUST, SHOULD or MAY and links its source. A rule marked Derived or Resolution is the project's reading rather than BIP wording. It says why.</p>
+<p>Covers PSBT versions 0 and 2 (BIP174, BIP370) with the extensions of BIP322, BIP353, BIP371, BIP372, BIP373, BIP375 and BIP376. A PSBT is well formed if it satisfies the General rules. A role conforms if its rules hold on the PSBT it received and the PSBT it returned. Each statement keeps its BIP's MUST, SHOULD or MAY and links its source. A rule marked Derived or Resolution is the project's reading rather than BIP wording. It says why.</p>
 {version}{evaluate}{questions}{preamble}
 <details><summary>Reading the rule tables: outcomes, coverage and basis</summary>
 <dl class=legend>

@@ -748,7 +748,7 @@ pub fn specification() -> Specification {
 #[rustfmt::skip]
 const DESCRIPTIONS: &[Text] = &[
     // Preamble
-    text("Scope", "This specification covers PSBT versions 0 and 2 (GEN-ST-1), with the extensions of BIP371, BIP372, BIP373, BIP353, BIP322, BIP375 and BIP376."),
+    text("Scope", "This specification covers PSBT versions 0 and 2 (GEN-ST-1), with the extensions of BIP322, BIP353, BIP371, BIP372, BIP373, BIP375 and BIP376."),
     text("Applicability", "BIP375 and BIP376 provisions apply when the corresponding extension is supported. General rules describe PSBT properties. Role obligations describe the operation being performed."),
     text("Validation context", "A check needs enough authenticated context to evaluate its property. Missing context is an incomplete check, not a verified match. Signers use only UTXOs provided in the PSBT."),
 ];

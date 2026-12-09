@@ -4,8 +4,8 @@
 
 psbt-spec states the PSBT BIPs as rules with stable IDs, backs each rule with
 test vectors, and evaluates a project against them. It covers PSBT versions 0
-and 2 (BIP174, BIP370) with the extensions of BIP371, BIP372, BIP373, BIP353,
-BIP322, BIP375 and BIP376. A PSBT is well formed if it satisfies the General
+and 2 (BIP174, BIP370) with the extensions of BIP322, BIP353, BIP371, BIP372,
+BIP373, BIP375 and BIP376. A PSBT is well formed if it satisfies the General
 rules; a role conforms if its rules hold on the PSBT it received and the PSBT it
 returned. Each rule keeps its BIP's MUST, SHOULD or MAY and links its source.
 
