@@ -1,0 +1,48 @@
+{
+  "bip_revision": "5aadddb",
+  "bips": [
+    370
+  ],
+  "vectors": [
+    {
+      "description": "from bip370.json #24 with the last 2 bytes of the final PSBT_OUT_SCRIPT removed, so the value is shorter than its stated length",
+      "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQIB+wQCAAAAAAEOIAsK2SFBnByHGXNdctxzn56p4GONH+TB7vD5lECEgV/IAQ8EAAAAAAABAwgACK8vAAAAAAEEFgAUxDD2TEdW2jENvRoIVXLvKZkmJywAAQMIi73rCwAAAAABBBYAFE3Rk6yWSlasG54cyoRU/i9HTwA=",
+      "valid": false,
+      "rule": "GEN-F-2"
+    },
+    {
+      "description": "from bip370.json #24 with the final map's 0x00 separator removed",
+      "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQIB+wQCAAAAAAEOIAsK2SFBnByHGXNdctxzn56p4GONH+TB7vD5lECEgV/IAQ8EAAAAAAABAwgACK8vAAAAAAEEFgAUxDD2TEdW2jENvRoIVXLvKZkmJywAAQMIi73rCwAAAAABBBYAFE3Rk6yWSlasG54cyoRU/i9HT4UT",
+      "valid": false,
+      "rule": "GEN-F-3"
+    },
+    {
+      "description": "from bip370.json #24 with PSBT_GLOBAL_VERSION set to 1",
+      "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQIB+wQBAAAAAAEOIAsK2SFBnByHGXNdctxzn56p4GONH+TB7vD5lECEgV/IAQ8EAAAAAAABAwgACK8vAAAAAAEEFgAUxDD2TEdW2jENvRoIVXLvKZkmJywAAQMIi73rCwAAAAABBBYAFE3Rk6yWSlasG54cyoRU/i9HT4UTAA==",
+      "valid": false,
+      "rule": "GEN-ST-1"
+    },
+    {
+      "description": "from bip370.json #24 with a second input; input 0 requires time lock time 500000001 and input 1 requires height lock time 1",
+      "psbt": "cHNidP8BAgQCAAAAAQQBAgEFAQIB+wQCAAAAAAEOIAsK2SFBnByHGXNdctxzn56p4GONH+TB7vD5lECEgV/IAQ8EAAAAAAERBAFlzR0AAQ4gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHoBDwQBAAAAARIEAQAAAAABAwgACK8vAAAAAAEEFgAUxDD2TEdW2jENvRoIVXLvKZkmJywAAQMIi73rCwAAAAABBBYAFE3Rk6yWSlasG54cyoRU/i9HT4UTAA==",
+      "valid": false,
+      "rule": "GEN-T-1"
+    },
+    {
+      "description": "from bip370.json #25 with PSBT_IN_WITNESS_UTXO removed and one byte of the PSBT_IN_NON_WITNESS_UTXO transaction changed, so it no longer hashes to the previous txid",
+      "task": "signing",
+      "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQIB+wQCAAAAAAEAUgIAAAABwKolbiFLlqGCL5PeQr/ztfP/jQUZMG41FddRWl6AWxIAAAAAAP////8BGMaaOwAAAAAWABSwo68UQghBJpPKfRZoUrUtsK7wbgAAAAABDiALCtkhQZwchxlzXXLcc5+eqeBjjR/kwe7w+ZRAhIFfyAEPBAAAAAAAIgIC1gH4SEamdV93a+AOPZ3o+xCsyTX7g8RfsBYtTK1at5IY9p2HPlQAAIABAACAAAAAgAAAAAAqAAAAAQMIAAivLwAAAAABBBYAFMQw9kxHVtoxDb0aCFVy7ymZJicsACICAuNvv/U91TQHDPj9OWYUaA81epuF23NAvxz6dF0q17NAGPadhz5UAACAAQAAgAAAAIABAAAAZAAAAAEDCIu96wsAAAAAAQQWABRN0ZOslkpWrBueHMqEVP4vR0+FEwA=",
+      "valid": false,
+      "rule": "ROLE-S-1",
+      "note": "confounded: also fails ROLE-S-4."
+    },
+    {
+      "description": "from bip370.json #25 with PSBT_IN_WITNESS_UTXO removed and PSBT_IN_OUTPUT_INDEX set to 1, past the PSBT_IN_NON_WITNESS_UTXO transaction's only output",
+      "task": "signing",
+      "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQIB+wQCAAAAAAEAUgIAAAABwaolbiFLlqGCL5PeQr/ztfP/jQUZMG41FddRWl6AWxIAAAAAAP////8BGMaaOwAAAAAWABSwo68UQghBJpPKfRZoUrUtsK7wbgAAAAABDiALCtkhQZwchxlzXXLcc5+eqeBjjR/kwe7w+ZRAhIFfyAEPBAEAAAAAIgIC1gH4SEamdV93a+AOPZ3o+xCsyTX7g8RfsBYtTK1at5IY9p2HPlQAAIABAACAAAAAgAAAAAAqAAAAAQMIAAivLwAAAAABBBYAFMQw9kxHVtoxDb0aCFVy7ymZJicsACICAuNvv/U91TQHDPj9OWYUaA81epuF23NAvxz6dF0q17NAGPadhz5UAACAAQAAgAAAAIABAAAAZAAAAAEDCIu96wsAAAAAAQQWABRN0ZOslkpWrBueHMqEVP4vR0+FEwA=",
+      "valid": false,
+      "rule": "ROLE-S-1",
+      "note": "confounded: also fails ROLE-S-4."
+    }
+  ]
+}

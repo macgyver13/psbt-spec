@@ -42,6 +42,16 @@ fn bip375_vectors() {
 }
 
 #[test]
+fn derived_bip174_vectors() {
+    run("derived/bip174", &[]);
+}
+
+#[test]
+fn derived_bip370_vectors() {
+    run("derived/bip370", &[]);
+}
+
+#[test]
 fn bip376_vectors() {
     run("derived/bip376", &[Bip::Bip376]);
     assert_disabled_results("derived/bip376");

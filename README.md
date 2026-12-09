@@ -206,6 +206,47 @@ is an adapter for the bips BIP-375 reference validator.
 - [`vectors/`](vectors): vector corpus; the PSBT vector files follow [`corpus.schema.json`](vectors/corpus.schema.json) (schema v1): a `bip_revision`, the file's `bips` and a `vectors` array, each vector with `description`, `psbt`, `valid`, the rule ID its entry point stops at (`rule`, when invalid), whether that outcome is Incomplete (`outcome`), and a non-default entry point (`task`).
 - [`vectors/bitcoin_core_sighash.json`](vectors/bitcoin_core_sighash.json): Bitcoin Core's `src/test/data/sighash.json` (`43cb41859e`), the legacy signature hash cases ECDSA verification is tested against.
 
+## Adding vectors
+
+A corpus file directly under `vectors/` holds only vectors its BIP
+publishes. Every PSBT in `bip174.json`, `bip370.json`, `bip371.json` and
+`bip373.json` appears verbatim in its BIP's text at `5aadddb`, and
+`bip375.json` is imported from the BIP's vector file. Their rule labels are
+local; their bytes are not. A vector written for psbt-spec, such as a
+mutation of a published PSBT that isolates a rule, goes in
+`vectors/derived/<bip>.json` instead. The Version table lists both files on
+the BIP's row.
+
+A derived vector:
+
+- uses corpus schema v1, in a file with the same `bip_revision` and `bips`
+  as its published counterpart.
+- says in its description what it was built from and what changed, for
+  example "from bip370.json #N with PSBT_GLOBAL_VERSION set to 1".
+- names the rule ID its entry point stops at (`rule`) when it is invalid.
+  A role entry point also needs `task` (`signing`, `finalizing`, `extraction` or `combining`).
+- isolates that rule when invalid, or carries a triage note when it cannot, for example
+  `"note": "confounded: also fails ROLE-S-4."`.
+- tests a requirement the BIP states. A check this reference makes beyond the
+  BIP text, such as minimally encoded CompactSize lengths under GEN-F-2, gets no vector.
+
+A new corpus file is registered in `corpus::FILES` (`rust/src/corpus.rs`),
+`CORPORA` in `rust/tests/rule_ids.rs`, a test calling `run(...)` in
+`rust/tests/vectors.rs`, the file list in `vectors_accepts_the_corpus`
+(`rust/tests/evaluate_command.rs`), the corpus list in
+`rust/src/bin/coverage.rs`, and the `--corpus` lines of the adapter READMEs.
+Then audit it, regenerate the outputs as in "Build and verify" so each rule's
+corpus coverage includes it, and run the tests:
+
+```bash
+cd rust
+cargo run --release --bin psbt-spec -- vectors ../vectors/derived/<bip>.json
+cargo test
+```
+
+`vectors` must report 0 vectors that neither isolate their rule nor carry a
+triage note.
+
 ## Vector generators
 
 `vectors/derived/` holds vectors written for psbt-spec rather than published by

@@ -43,6 +43,22 @@
     {
       "bip_revision": "5aadddb",
       "bips": [
+        174
+      ],
+      "file": "vectors/derived/bip174.json",
+      "vectors": 1
+    },
+    {
+      "bip_revision": "5aadddb",
+      "bips": [
+        370
+      ],
+      "file": "vectors/derived/bip370.json",
+      "vectors": 6
+    },
+    {
+      "bip_revision": "5aadddb",
+      "bips": [
         376
       ],
       "file": "vectors/derived/bip376.json",
@@ -543,7 +559,13 @@
         "rules::framing::validate_records"
       ],
       "corpus": {
-        "isolating": [],
+        "isolating": [
+          {
+            "description": "from bip370.json #24 with the last 2 bytes of the final PSBT_OUT_SCRIPT removed, so the value is shorter than its stated length",
+            "file": "derived/bip370",
+            "index": 0
+          }
+        ],
         "passing": [
           {
             "file": "bip174",
@@ -994,7 +1016,7 @@
             "index": 5
           }
         ],
-        "status": "tests only"
+        "status": "corpus"
       },
       "coverage": "Full",
       "evidence": [
@@ -1023,7 +1045,18 @@
         "rules::framing::validate_maps_terminated"
       ],
       "corpus": {
-        "isolating": [],
+        "isolating": [
+          {
+            "description": "the five magic bytes alone, with no global map",
+            "file": "derived/bip174",
+            "index": 0
+          },
+          {
+            "description": "from bip370.json #24 with the final map's 0x00 separator removed",
+            "file": "derived/bip370",
+            "index": 1
+          }
+        ],
         "passing": [
           {
             "file": "bip174",
@@ -1474,7 +1507,7 @@
             "index": 5
           }
         ],
-        "status": "tests only"
+        "status": "corpus"
       },
       "coverage": "Full",
       "evidence": [
@@ -2732,7 +2765,13 @@
         "rules::global::validate_version"
       ],
       "corpus": {
-        "isolating": [],
+        "isolating": [
+          {
+            "description": "from bip370.json #24 with PSBT_GLOBAL_VERSION set to 1",
+            "file": "derived/bip370",
+            "index": 2
+          }
+        ],
         "passing": [
           {
             "file": "bip174",
@@ -3183,7 +3222,7 @@
             "index": 5
           }
         ],
-        "status": "tests only"
+        "status": "corpus"
       },
       "coverage": "Full",
       "evidence": [
@@ -4311,7 +4350,13 @@
         "rules::input_output::validate_locktime_determinable"
       ],
       "corpus": {
-        "isolating": [],
+        "isolating": [
+          {
+            "description": "from bip370.json #24 with a second input; input 0 requires time lock time 500000001 and input 1 requires height lock time 1",
+            "file": "derived/bip370",
+            "index": 3
+          }
+        ],
         "passing": [
           {
             "file": "bip370",
@@ -4642,7 +4687,7 @@
             "index": 5
           }
         ],
-        "status": "tests only"
+        "status": "corpus"
       },
       "coverage": "Full",
       "evidence": [

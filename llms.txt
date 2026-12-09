@@ -13,7 +13,7 @@
 
 - [vectors/corpus.schema.json](vectors/corpus.schema.json): the corpus format. Each invalid vector names the rule ID its entry point stops at.
 - [vectors/bip174.json](vectors/bip174.json), [vectors/bip370.json](vectors/bip370.json), [vectors/bip371.json](vectors/bip371.json), [vectors/bip373.json](vectors/bip373.json), [vectors/bip375.json](vectors/bip375.json): the corpus files, from vectors the BIPs publish. Each pins the bitcoin/bips revision it was labeled against.
-- [vectors/derived/bip376.json](vectors/derived/bip376.json): vectors written for psbt-spec, not published by a BIP. BIP376 publishes no test vectors; vectors/tools/gen_bip376.py generates these from fixed keys.
+- [vectors/derived/bip174.json](vectors/derived/bip174.json), [vectors/derived/bip370.json](vectors/derived/bip370.json), [vectors/derived/bip376.json](vectors/derived/bip376.json): vectors written for psbt-spec, not published by a BIP. derived/bip174.json and derived/bip370.json are built by hand or mutate a published vector, which each description names. BIP376 publishes no test vectors, so vectors/tools/gen_bip376.py generates derived/bip376.json from fixed keys. To add vectors, see [Adding vectors](https://github.com/macgyver13/psbt-spec#adding-vectors) in the README: BIP files hold only published PSBTs, and new vectors go in vectors/derived/.
 
 ## Check a PSBT
 

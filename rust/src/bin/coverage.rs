@@ -426,6 +426,8 @@ fn report(root: &Path) -> Value {
         "bip371",
         "bip373",
         "bip375",
+        "derived/bip174",
+        "derived/bip370",
         "derived/bip376",
     ] {
         let path = root.join(format!("{corpus}.json"));
