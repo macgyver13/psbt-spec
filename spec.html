@@ -117,7 +117,7 @@ cargo run --release --bin psbt-spec -- evaluate --out DIR \
 <dt>Resolution</dt><dd>Basis: the BIP text is ambiguous or silent and the project decided. The reading gives the basis.</dd>
 </dl>
 </details>
-<div class=filters><label>Strength <select id=filter-strength><option value="">All</option><option>MUST</option><option>MUST NOT</option><option>SHOULD</option><option>MAY</option></select></label><label>BIP <select id=filter-bip><option value="">All</option><option value="32">BIP32</option><option value="174">BIP174</option><option value="322">BIP322</option><option value="327">BIP327</option><option value="341">BIP341</option><option value="352">BIP352</option><option value="353">BIP353</option><option value="370">BIP370</option><option value="371">BIP371</option><option value="372">BIP372</option><option value="373">BIP373</option><option value="374">BIP374</option><option value="375">BIP375</option><option value="376">BIP376</option></select></label><label>Search <input id=filter-text type=search></label></div>
+<div class=filters><label>Strength <select id=filter-strength><option value="">All</option><option>MUST</option><option>MUST NOT</option><option>SHOULD</option><option>MAY</option></select></label><label>BIP <select id=filter-bip><option value="">All</option><option value="32">BIP32</option><option value="174">BIP174</option><option value="322">BIP322</option><option value="327">BIP327</option><option value="341">BIP341</option><option value="352">BIP352</option><option value="353">BIP353</option><option value="370">BIP370</option><option value="371">BIP371</option><option value="372">BIP372</option><option value="373">BIP373</option><option value="374">BIP374</option><option value="375">BIP375</option><option value="376">BIP376</option></select></label><label>Search <input id=filter-text type=search placeholder="ROLE-S-1, ROLE-S-*, or text"></label></div>
 <h2 id="general">General rules</h2>
 <p>Properties a PSBT must satisfy under the applicable version and extensions. They are the precondition of every role.</p>
 <div class=scroll><table class=rules><tr><th>ID</th><th>Rule</th><th>Check</th></tr>
@@ -374,12 +374,31 @@ cargo run --release --bin psbt-spec -- evaluate --out DIR \
   const bip = document.getElementById('filter-bip');
   const text = document.getElementById('filter-text');
   const apply = () => {
-    const words = text.value.toLowerCase();
-    for (const row of document.querySelectorAll('tr[data-rule]')) {
+    const words = text.value.trim().toLowerCase();
+    const rows = [...document.querySelectorAll('tr[data-rule]')];
+    // * matches any run of characters. A query that matches a whole rule ID, and does not
+    // start with *, matches IDs only.
+    const glob = words.split('*').map(part => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+    const id = new RegExp(`^${glob}$`, 'i');
+    const byId = words && !words.startsWith('*') && rows.some(row => id.test(row.id));
+    const anywhere = new RegExp(glob, 'i');
+    for (const row of rows) {
       const show = (!strength.value || row.dataset.strength === strength.value)
         && (!bip.value || row.dataset.bips.split(' ').includes(bip.value))
-        && (!words || row.textContent.toLowerCase().includes(words));
+        && (!words || (byId ? id.test(row.id) : anywhere.test(row.textContent)));
       row.hidden = !show;
+    }
+    // While a filter is on, a section or band shows only if a rule under it does; text rows hide.
+    const active = Boolean(strength.value || bip.value || words);
+    for (const table of document.querySelectorAll('table.rules')) {
+      let inSection = false, inBand = false;
+      for (const row of [...table.rows].reverse()) {
+        if (row.hasAttribute('data-rule')) { if (!row.hidden) inSection = inBand = true; }
+        else if (row.querySelector('th')) continue;
+        else if (row.classList.contains('section')) { row.hidden = active && !inSection; inSection = inBand = false; }
+        else if (row.classList.contains('band')) { row.hidden = active && !inBand; inBand = false; }
+        else row.hidden = active;
+      }
     }
   };
   for (const control of [strength, bip, text]) control.addEventListener('input', apply);
