@@ -5,6 +5,9 @@ Usage: PYTHONPATH=<secp256k1lab>/src python3 gen_bip376.py > ../derived/bip376.j
 
 Each vector is a PSBT with one input spending a silent payment P2TR output and
 one P2WPKH output. Keys are fixed, so the output is deterministic.
+
+FIXME: this still writes the pre-schema-v1 shape (`error`, no `valid`, no
+`bip_revision` wrapper); convert its output before regenerating.
 """
 
 import base64
