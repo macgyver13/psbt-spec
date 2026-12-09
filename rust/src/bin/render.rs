@@ -786,12 +786,31 @@ const SCRIPT: &str = r#"<script>
   const bip = document.getElementById('filter-bip');
   const text = document.getElementById('filter-text');
   const apply = () => {
-    const words = text.value.toLowerCase();
-    for (const row of document.querySelectorAll('tr[data-rule]')) {
+    const words = text.value.trim().toLowerCase();
+    const rows = [...document.querySelectorAll('tr[data-rule]')];
+    // * matches any run of characters. A query that matches a whole rule ID, and does not
+    // start with *, matches IDs only.
+    const glob = words.split('*').map(part => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+    const id = new RegExp(`^${glob}$`, 'i');
+    const byId = words && !words.startsWith('*') && rows.some(row => id.test(row.id));
+    const anywhere = new RegExp(glob, 'i');
+    for (const row of rows) {
       const show = (!strength.value || row.dataset.strength === strength.value)
         && (!bip.value || row.dataset.bips.split(' ').includes(bip.value))
-        && (!words || row.textContent.toLowerCase().includes(words));
+        && (!words || (byId ? id.test(row.id) : anywhere.test(row.textContent)));
       row.hidden = !show;
+    }
+    // While a filter is on, a section or band shows only if a rule under it does; text rows hide.
+    const active = Boolean(strength.value || bip.value || words);
+    for (const table of document.querySelectorAll('table.rules')) {
+      let inSection = false, inBand = false;
+      for (const row of [...table.rows].reverse()) {
+        if (row.hasAttribute('data-rule')) { if (!row.hidden) inSection = inBand = true; }
+        else if (row.querySelector('th')) continue;
+        else if (row.classList.contains('section')) { row.hidden = active && !inSection; inSection = inBand = false; }
+        else if (row.classList.contains('band')) { row.hidden = active && !inBand; inBand = false; }
+        else row.hidden = active;
+      }
     }
   };
   for (const control of [strength, bip, text]) control.addEventListener('input', apply);
@@ -941,7 +960,7 @@ a.field {{ text-decoration-style: dotted; }}
 <dt>Resolution</dt><dd>Basis: the BIP text is ambiguous or silent and the project decided. The reading gives the basis.</dd>
 </dl>
 </details>
-<div class=filters><label>Strength <select id=filter-strength><option value="">All</option><option>MUST</option><option>MUST NOT</option><option>SHOULD</option><option>MAY</option></select></label><label>BIP <select id=filter-bip><option value="">All</option>{bip_options}</select></label><label>Search <input id=filter-text type=search></label></div>
+<div class=filters><label>Strength <select id=filter-strength><option value="">All</option><option>MUST</option><option>MUST NOT</option><option>SHOULD</option><option>MAY</option></select></label><label>BIP <select id=filter-bip><option value="">All</option>{bip_options}</select></label><label>Search <input id=filter-text type=search placeholder="ROLE-S-1, ROLE-S-*, or text"></label></div>
 {catalog}
 <h2 id="fields">Field registry</h2>
 <p>The source of truth for PSBT field type numbers and names is the BIP174 <a href="https://github.com/bitcoin/bips/blob/5aadddb511a5dcfe4599531bd8ae5e5b96d0f793/bip-0174/type-registry.mediawiki">type registry</a>. New fields must be added there, and each field's definition is in its BIP. These tables restate them only to show what this specification adds: the format constraints the validators enforce (collected across BIPs) and the version and replacement rules that extensions introduce. Where they differ, the upstream registry and BIPs govern.</p>
