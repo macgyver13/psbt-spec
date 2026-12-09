@@ -29,7 +29,8 @@ A PSBT MUST begin with the five-byte header 70 73 62 74 FF: ASCII psbt followed 
 Each key-value record MUST be complete and use its declared lengths; the key type MUST be minimally encoded.
 
 - Coverage: Full
-- Vectors: tests only
+- Vectors: corpus
+  - isolates: vectors/derived/bip370.json #0: from bip370.json #24 with the last 2 bytes of the final PSBT_OUT_SCRIPT removed, so the value is shorter than its stated length
   - passes: vectors/bip174.json #20 #21 #22 #23 #24 #25 #26 #27 #28 #29
   - passes: vectors/bip370.json #24 #25 #26 #27 #28 #29 #30 #31 #32 #33 #34 #35 #36 #37
   - passes: vectors/bip371.json #11 #12 #13 #14 #15 #16
@@ -44,7 +45,9 @@ Each key-value record MUST be complete and use its declared lengths; the key typ
 A PSBT MUST contain a global map, and each map MUST end with 00.
 
 - Coverage: Full
-- Vectors: tests only
+- Vectors: corpus
+  - isolates: vectors/derived/bip174.json #0: the five magic bytes alone, with no global map
+  - isolates: vectors/derived/bip370.json #1: from bip370.json #24 with the final map's 0x00 separator removed
   - passes: vectors/bip174.json #20 #21 #22 #23 #24 #25 #26 #27 #28 #29
   - passes: vectors/bip370.json #24 #25 #26 #27 #28 #29 #30 #31 #32 #33 #34 #35 #36 #37
   - passes: vectors/bip371.json #11 #12 #13 #14 #15 #16
@@ -142,7 +145,8 @@ Every present known field MUST conform to the key-data and value format the fiel
 The PSBT version MUST be 0 or 2.
 
 - Coverage: Full
-- Vectors: tests only
+- Vectors: corpus
+  - isolates: vectors/derived/bip370.json #2: from bip370.json #24 with PSBT_GLOBAL_VERSION set to 1
   - passes: vectors/bip174.json #20 #21 #22 #23 #24 #25 #26 #27 #28 #29
   - passes: vectors/bip370.json #24 #25 #26 #27 #28 #29 #30 #31 #32 #33 #34 #35 #36 #37
   - passes: vectors/bip371.json #11 #12 #13 #14 #15 #16
@@ -215,7 +219,8 @@ The inputs’ required locktimes MUST permit nLockTime to be determined by the B
 
 - Applies when: PSBTv2
 - Coverage: Full
-- Vectors: tests only
+- Vectors: corpus
+  - isolates: vectors/derived/bip370.json #3: from bip370.json #24 with a second input; input 0 requires time lock time 500000001 and input 1 requires height lock time 1
   - passes: vectors/bip370.json #24 #25 #26 #27 #28 #29 #30 #31 #32 #33 #34 #35 #36 #37
   - passes: vectors/bip375.json #52 #53 #54 #55 #56 #57 #58 #59 #60 #61 #62 #63 #64 #65 #66 #67 #68 #69 #70 #71 #72 #73 #74 #75 #76 #77 #78 #79 #80 #81 #82 #83 #84 #85 #86 #87 #88 #89 #90 #91 #92 #93 #94 #95 #96 #97 #98 #99 #100 #101 #102 #103 #104 #105 #106 #107 #108 #109 #110 #111 #112 #113
   - passes: vectors/derived/bip376.json #0 #1 #2 #3 #4 #5

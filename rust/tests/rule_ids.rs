@@ -34,13 +34,15 @@ use psbt_spec::{
 };
 use serde_json::Value;
 
-const CORPORA: [(&str, &[Bip]); 7] = [
+const CORPORA: [(&str, &[Bip]); 9] = [
     ("bip174", &[]),
     ("bip370", &[]),
     ("bip370_locktime", &[]),
     ("bip371", &[]),
     ("bip373", &[]),
     ("bip375", &[Bip::Bip375]),
+    ("derived/bip174", &[]),
+    ("derived/bip370", &[]),
     ("derived/bip376", &[Bip::Bip376]),
 ];
 

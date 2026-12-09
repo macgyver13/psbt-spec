@@ -209,7 +209,7 @@ fn rules_show_corpus_coverage() {
         assert!(row(&html, statement.id).contains("Vectors: "), "corpus status for {}", statement.id);
     }
     assert!(row(&html, "GEN-SP-1").contains("<summary>Vectors: corpus, "));
-    assert!(row(&html, "GEN-F-2").contains("Vectors: tests only"));
+    assert!(row(&html, "GEN-T-2").contains("Vectors: tests only"));
 }
 
 /// Whether `value` matches the schema node `node` (type, enum, required keys,

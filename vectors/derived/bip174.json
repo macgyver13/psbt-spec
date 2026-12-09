@@ -1,0 +1,14 @@
+{
+  "bip_revision": "5aadddb",
+  "bips": [
+    174
+  ],
+  "vectors": [
+    {
+      "description": "the five magic bytes alone, with no global map",
+      "psbt": "cHNidP8=",
+      "valid": false,
+      "rule": "GEN-F-3"
+    }
+  ]
+}
