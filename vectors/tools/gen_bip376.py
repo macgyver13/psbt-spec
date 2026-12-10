@@ -5,9 +5,6 @@ Usage: PYTHONPATH=<secp256k1lab>/src python3 gen_bip376.py > ../derived/bip376.j
 
 Each vector is a PSBT with one input spending a silent payment P2TR output and
 one P2WPKH output. Keys are fixed, so the output is deterministic.
-
-FIXME: this still writes the pre-schema-v1 shape (`error`, no `valid`, no
-`bip_revision` wrapper); convert its output before regenerating.
 """
 
 import base64
@@ -97,27 +94,33 @@ def main():
         ("Finalized input with the spending fields removed",
          v2_psbt([utxo, record(0x08, b"", witness([sig]))]), None),
         ("Finalized input that keeps PSBT_IN_SP_TWEAK",
-         v2_psbt([utxo, tw, record(0x08, b"", witness([sig]))]), "R01"),
+         v2_psbt([utxo, tw, record(0x08, b"", witness([sig]))]), "GEN-SP-6"),
         ("Finalized input that keeps PSBT_IN_SP_SPEND_BIP32_DERIVATION",
-         v2_psbt([utxo, deriv, record(0x08, b"", witness([sig]))]), "R01"),
-        ("Spend key derivation without a tweak", v2_psbt([utxo, deriv]), "R02"),
-        ("Tweak without a witness UTXO", v2_psbt([tw]), "R03"),
+         v2_psbt([utxo, deriv, record(0x08, b"", witness([sig]))]), "GEN-SP-6"),
+        ("Spend key derivation without a tweak", v2_psbt([utxo, deriv]), "GEN-SP-6"),
+        ("Tweak without a witness UTXO", v2_psbt([tw]), "GEN-SP-6"),
         ("Tweak on an input whose witness UTXO is P2WPKH",
-         v2_psbt([record(0x01, b"", txout(100_000, CHANGE_SCRIPT)), tw]), "R03"),
+         v2_psbt([record(0x01, b"", txout(100_000, CHANGE_SCRIPT)), tw]), "GEN-SP-6"),
         ("Tweak that does not produce the output key",
-         v2_psbt([utxo, deriv, record(0x20, b"", wrong_tweak)]), "R04"),
+         v2_psbt([utxo, deriv, record(0x20, b"", wrong_tweak)]), "GEN-SP-6"),
         ("Spend key that does not produce the output key",
-         v2_psbt([utxo, record(0x1F, odd_spend, ORIGIN), tw]), "R04"),
-        ("Tweak of 31 bytes", v2_psbt([utxo, record(0x20, b"", tweak[:31])]), "I01"),
-        ("Spend key derivation with a 32-byte x-only key", v2_psbt([utxo, record(0x1F, spend_key[1:], ORIGIN), tw]), "I01"),
+         v2_psbt([utxo, record(0x1F, odd_spend, ORIGIN), tw]), "GEN-SP-6"),
+        ("Tweak of 31 bytes", v2_psbt([utxo, record(0x20, b"", tweak[:31])]), "GEN-F-5"),
+        ("Spend key derivation with a 32-byte x-only key", v2_psbt([utxo, record(0x1F, spend_key[1:], ORIGIN), tw]), "GEN-F-5"),
         ("Spend key derivation with an uncompressed key",
-         v2_psbt([utxo, record(0x1F, GE.from_bytes_compressed(spend_key).to_bytes_uncompressed(), ORIGIN), tw]), "I01"),
-        ("Spend key derivation with a partial path element", v2_psbt([utxo, record(0x1F, spend_key, ORIGIN[:6]), tw]), "I01"),
-        ("PSBTv0 with PSBT_IN_SP_TWEAK", v0_psbt([utxo, tw]), "I02"),
-        ("PSBTv0 with PSBT_IN_SP_SPEND_BIP32_DERIVATION", v0_psbt([utxo, deriv, tw]), "I02"),
+         v2_psbt([utxo, record(0x1F, GE.from_bytes_compressed(spend_key).to_bytes_uncompressed(), ORIGIN), tw]), "GEN-F-5"),
+        ("Spend key derivation with a partial path element", v2_psbt([utxo, record(0x1F, spend_key, ORIGIN[:6]), tw]), "GEN-F-5"),
+        ("PSBTv0 with PSBT_IN_SP_TWEAK", v0_psbt([utxo, tw]), "GEN-ST-2"),
+        ("PSBTv0 with PSBT_IN_SP_SPEND_BIP32_DERIVATION", v0_psbt([utxo, deriv, tw]), "GEN-ST-2"),
     ]
-    vectors = [{"description": d, "psbt": base64.b64encode(p).decode(), "error": e} for d, p, e in cases]
-    print(json.dumps(vectors, indent=2))
+    vectors = []
+    for description, psbt, rule in cases:
+        vector = {"description": description, "psbt": base64.b64encode(psbt).decode(), "valid": rule is None}
+        if rule:
+            vector["rule"] = rule
+        vectors.append(vector)
+    body = json.dumps(vectors, indent=2).replace("\n", "\n  ")
+    print(f'{{\n  "bip_revision": "5aadddb",\n  "bips": [376],\n  "vectors": {body}\n}}')
 
 
 if __name__ == "__main__":
