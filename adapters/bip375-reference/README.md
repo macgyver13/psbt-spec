@@ -13,17 +13,18 @@ one ("Rules named" below). Details are in the docstring of `adapter.py`.
 
 ## Run
 
-Export the bips commit the vectors are pinned to (a checkout works too, and
-then `--revision` is optional):
+Check out the bips commit the corpus is pinned to, `21e48c11` (tag
+`psbt-spec-bip375-21e48c11` on macgyver13/bips):
 
 ```bash
-mkdir /tmp/bips-9c5b825 && git -C ~/src/bips archive 9c5b825e4b bip-0375 | tar -x -C /tmp/bips-9c5b825
+git clone --depth 1 --branch psbt-spec-bip375-21e48c11 https://github.com/macgyver13/bips /tmp/bips-21e48c11
 ```
 
-Evaluate the BIP-375 corpus (from the repository root):
+Evaluate the BIP-375 corpus (from the repository root). `--revision` is
+optional for a checkout and required for an export without `.git`:
 
 ```bash
-cargo run --release --manifest-path rust/Cargo.toml --bin psbt-spec -- evaluate --out /tmp/bip375-report --corpus vectors/bip375.json -- python3 adapters/bip375-reference/adapter.py /tmp/bips-9c5b825 --revision 9c5b825e4ba43fab0431fa042ddb00afdf251a95
+cargo run --release --manifest-path rust/Cargo.toml --bin psbt-spec -- evaluate --out /tmp/bip375-report --corpus vectors/bip375.json -- python3 adapters/bip375-reference/adapter.py /tmp/bips-21e48c11
 ```
 
 `/tmp/bip375-report/report.json` and `report.md` are the result.

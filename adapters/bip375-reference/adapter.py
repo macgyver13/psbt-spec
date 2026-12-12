@@ -96,7 +96,7 @@ def answer(runner, request):
     try:
         # The validator and its dependencies should print nothing; keep stdout clean regardless.
         with contextlib.redirect_stdout(sys.stderr):
-            valid, message, check = runner.validate_bip375_psbt(request["psbt"], None)
+            valid, message, check = runner.validate_bip375_psbt(request["psbt"])
     except Exception as e:  # a throw caused by the PSBT is a refusal (adapter.md)
         return {"id": rid, "verdict": "reject", "reason": f"exception: {type(e).__name__}: {e}"}
     if valid:
